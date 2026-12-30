@@ -36,7 +36,7 @@ The first model tried two models, each with its default settings. Other families
 A notebook, `01_other_models.ipynb`, that:
 
 - adds a baseline that knows the area: the median price per square metre of the training listings, times each home's area;
-- tries decision trees limited in depth, k-nearest neighbours (with the columns scaled, inside a pipeline), random forests and gradient boosting with XGBoost, each over a range of values of its main settings wide enough to show where the test error turns up or levels off;
+- tries decision trees limited in depth, k-nearest neighbours (with the columns scaled, inside a pipeline), random forests and gradient boosting with XGBoost, each over a range of values of its main hyperparameters wide enough to show where the test error turns up or levels off;
 - measures every model by its mean absolute error on the training set and on the test set;
 - ends with a table of the best setting of each family, next to the first model's two models and the baseline.
 
@@ -46,7 +46,7 @@ Add to `requirements.txt` the libraries you use that aren't in it yet, such as X
 
 - [ ] The notebook runs from top to bottom on the table that `build_dataset.py` builds.
 - [ ] Every model is measured on the same test set as the first model.
-- [ ] For each family, a table shows the training and test errors of each setting, and the text says, from the table's numbers, what changes as the setting grows.
+- [ ] For each family, a table shows the training and test errors of each setting, and the text says, from the table's numbers, what changes as the hyperparameter grows.
 - [ ] The last table compares the best of each family with the first model's two models and the baseline.
 
 ### Study first
@@ -96,7 +96,7 @@ From a branch of its own, such as `step-3`, with only `02_choosing_without_the_t
 
 ### Why
 
-You have already tuned hyperparameters by hand: in step 2 you tried several values of each setting, and in step 3 you chose among about a dozen of the results. Cross-validation compares the settings it is given, and says nothing about those nobody wrote down. scikit-learn can also produce the settings, by combining values or by drawing them at random, and measure each one by cross-validation. Does such a search find something better than your choice of step 3? And is the difference worth the time it takes?
+You have already tuned hyperparameters by hand: in step 2 you tried several values of each, and in step 3 you chose among about a dozen of the results. Cross-validation compares the settings it is given, and says nothing about those nobody wrote down. scikit-learn can also produce the settings, by combining values or by drawing them at random, and measure each one by cross-validation. Does such a search find something better than your choice of step 3? And is the difference worth the time it takes?
 
 ### You start from
 
@@ -107,17 +107,17 @@ You have already tuned hyperparameters by hand: in step 2 you tried several valu
 
 A notebook, `03_searching_hyperparameters.ipynb`, that:
 
-- searches k-nearest neighbours with `GridSearchCV`, over a pipeline that includes the scaler: the number of neighbours, combined with at least one more of its settings;
-- searches random forests or XGBoost with `RandomizedSearchCV`, over at least three settings at once. Each is drawn from a range that includes the best value found so far, or the library's default if you haven't tried that setting yet;
+- searches k-nearest neighbours with `GridSearchCV`, over a pipeline that includes the scaler: the number of neighbours, combined with at least one more hyperparameter;
+- searches random forests or XGBoost with `RandomizedSearchCV`, over at least three hyperparameters at once. Each is drawn from a range that includes the best value found so far, or the library's default if you haven't tried that one yet;
 - works out what each search costs before running it: the time to fit one setting and measure it on one fold, times the number of combinations, times the number of folds. If that is too long for your computer, try fewer combinations, use three folds, or search on a sample of the training listings, and say what you did;
-- reads the table of every combination (`cv_results_`), not only the best one: which settings change the error, which hardly do, and whether the best value of any of them is at the edge of its range. If it is, and the setting can go further, it searches again in that direction. For the random search, where all the settings change at once, a figure of the error against each setting helps;
+- reads the table of every combination (`cv_results_`), not only the best one: which hyperparameters change the error, which hardly do, and whether the best value of any of them is at the edge of its range. If it is, and the hyperparameter can go further, it searches again in that direction. For the random search, where they all change at once, a figure of the error against each one helps;
 - compares the best setting of the two searches with your choice of step 3 fold by fold, both measured on the five folds of step 3 with all the training listings, whatever the search used;
 - chooses one of the two from that comparison, and says why. Then it fits it on all the training listings and measures it on the test set, once.
 
 ### Done when
 
 - [ ] The scaler is part of the pipeline that is searched.
-- [ ] A table or a figure shows the cross-validated error of the combinations tried, and the text says from it which settings matter.
+- [ ] A table or a figure shows the cross-validated error of the combinations tried, and the text says from it which hyperparameters matter.
 - [ ] No best value is at the edge of its range, or the text says why the search stopped there.
 - [ ] The text says what each search cost, in trainings and in time, how much the best setting of the two improves on the choice of step 3, and whether it does so in every fold.
 - [ ] The test set is used once, at the end, for the chosen setting.
@@ -164,7 +164,7 @@ A notebook, `04_splitting_by_time.ipynb`, that:
 ### Study first
 
 - [Supervised learning](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebook 15: [data leakage](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/data_leakage.ipynb), and the last section of notebook 11, [folds that match the problem](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/validation_and_model_selection.ipynb#folds-that-match-the-problem).
-- [Splitting by time](https://github.com/avidaldo/king-county/blob/master/03-temporal_leakage.ipynb), in the King County worked example: the same question on another city's house sales.
+- [Splitting by time](https://github.com/avidaldo/king-county/blob/master/03-temporal_leakage.ipynb), in the King County worked example: the same question on the house sales of King County, around Seattle.
 
 ### Pull request (voluntary, for feedback)
 

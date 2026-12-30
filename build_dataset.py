@@ -85,7 +85,8 @@ CONDITION = pd.CategoricalDtype(list(CONDITION_COLUMNS.values()))
 FURNISHING = pd.CategoricalDtype(["none", "kitchen", "kitchen_and_furniture"])
 OUTLOOK = pd.CategoricalDtype(["exterior", "interior"])
 
-# Listings in the thin gaps between neighbourhood polygons, up to about 100 m away, take the nearest neighbourhood
+# Listings outside every polygon take the nearest neighbourhood if it is within about 100 m: the source's anonymisation
+# moved each listing 30 to 60 m, and pushed some over the edge of the city or into a thin gap between polygons
 GAP_TOLERANCE_DEGREES = 0.001
 
 
@@ -114,6 +115,8 @@ def download_source_files() -> None:
                                          timeout=DOWNLOAD_TIMEOUT_SECONDS) as response,
                   partial_file.open("wb") as file):
                 shutil.copyfileobj(response, file)
+                if response.length:  # bytes that the server announced and never sent
+                    raise urllib.error.URLError("the download was cut")
         except (urllib.error.URLError, TimeoutError) as error:
             partial_file.unlink(missing_ok=True)
             reason = error.reason if isinstance(error, urllib.error.URLError) else "no answer"
@@ -156,7 +159,7 @@ def to_shapely_multipolygon(polygons: list[list[np.ndarray]]) -> shapely.MultiPo
 
 
 def with_neighbourhoods(listings: pd.DataFrame, polygons_by_city: dict[str, pd.DataFrame]) -> pd.DataFrame:
-    """Each listing's neighbourhood: the polygon that contains its point, or the nearest one across a thin gap."""
+    """Each listing's neighbourhood: the polygon that contains its point, or the nearest one within about 100 m."""
     neighbourhoods = pd.concat(
         [polygons_by_city[city].assign(city=city.lower()) for city in CITIES], ignore_index=True)
     neighbourhood_shapes = [to_shapely_multipolygon(polygons) for polygons in neighbourhoods["geometry"]]
@@ -187,7 +190,8 @@ def quality_report(listings: pd.DataFrame) -> pd.DataFrame:
     quality_rules = {
         "price not a multiple of €1,000": listings["price_eur"] % 1000 != 0,
         "built area below 20 m² or above 500 m²": ~listings["built_area_m2"].between(20, 500),
-        "construction year before 1500 or after 2018": ~listings["construction_year"].between(1500, 2018)
+        # homes sold before they are finished are dated 2019 or 2020
+        "construction year before 1500 or after 2020": ~listings["construction_year"].between(1500, 2020)
                                                        & listings["construction_year"].notna(),
         "more than 10 bedrooms": listings["bedrooms"] > 10,
         "more than 10 bathrooms": listings["bathrooms"] > 10,

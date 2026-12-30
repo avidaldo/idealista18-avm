@@ -16,7 +16,7 @@ Here is where the steps of this project fall:
 | Step | Where it belongs | In this project |
 | --- | --- | --- |
 | Extraction, descriptive names, types, decoded columns, one table for three cities | ETL: the pipeline | `.rda` → DataFrame; the redundant `geometry` column dropped; nullable integers |
-| Data-quality rules | ETL *reports* them and keeps every row; modelling decides what to do | prices rounded to €1,000; construction years after 2018. The report travels with the table; whether a construction year of 2291 becomes a missing value is a modelling decision |
+| Data-quality rules | ETL *reports* them and keeps every row; modelling decides what to do | prices rounded to €1,000; construction years before 1500 or after 2020. The report travels with the table; whether a construction year of 2291 becomes a missing value is a modelling decision |
 | Enrichment from fixed reference data | ETL: the pipeline | the neighbourhood of each listing; the distances to the centre and the metro, recomputed and checked against the source's |
 | Imputation, scaling, encoding | modelling, fitted on the training data | filling a missing construction year; one-hot encoding the neighbourhood |
 | Features fitted to the data | modelling, fitted on the training data | clusters of coordinates; a neighbourhood's average price |
