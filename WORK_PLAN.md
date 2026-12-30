@@ -1,6 +1,6 @@
 # Work plan, 2026/27 group
 
-The steps of this project for the group that builds it during the 2026/27 academic year: the week of each step, and what each step asks once it opens. The weeks are estimates, not deadlines. Each week's work is also presented in the weekly session and in the forum post after it.
+The steps of this project for the group that builds it during the 2026/27 academic year: the week of each step, what it asks, and when its solution comes. The weeks are estimates, not deadlines. Each week's work is also presented in the weekly session and in the forum post after it.
 
 ## How to work on a step
 

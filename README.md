@@ -17,7 +17,7 @@ An automated valuation model (AVM) estimates the market value of a property. Ban
 5. Read [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb): it applies those decisions and fits a first model, a linear regression and a decision tree, whose errors every later model has to beat.
 6. Read [`01_other_models.ipynb`](01_other_models.ipynb): a baseline that knows the area, and four families of models (decision trees, k-nearest neighbours, random forests and XGBoost), each at several settings, measured on the first model's test set.
 7. Read [`02_choosing_without_the_test_set.ipynb`](02_choosing_without_the_test_set.ipynb): how to choose a model with a validation set and with cross-validation, and how far to trust that choice, keeping the test set for one final measure.
-8. Continue with the steps of the [work plan](WORK_PLAN.md), which says what each step asks and when it opens.
+8. Continue with the steps of the [work plan](WORK_PLAN.md), which says what each step asks, its week, and when its solution comes.
 
 > [!NOTE]
 > **Optional reading: how the table is built.** [Building the dataset](docs/building-the-dataset/README.md) explains, in two notebooks, what `build_dataset.py` does and why: reading R data files, decoding columns, adding each listing's neighbourhood, checking the data's quality. It is data engineering rather than machine learning: the project starts from the table the script builds, and working on it doesn't require reading this.
