@@ -1,24 +1,22 @@
-# Work plan, 2026/27 group
+# Work plan
 
-The steps of this project for the group that builds it during the 2026/27 academic year: the week of each step, what it asks, and when its solution comes. The weeks are estimates, not deadlines. Each week's work is also presented in the weekly session and in the forum post after it.
+Every step is already published, so you can go at your own pace. The only dates to watch are those of the solutions: if you want feedback on your version of a step, send it before its solution comes out.
+
+| Step | Solution |
+| --- | --- |
+| 1 · A first model | [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb) |
+| [2 · Other models](#step-2--other-models) | [`01_other_models.ipynb`](01_other_models.ipynb) |
+| [3 · Choosing without the test set](#step-3--choosing-without-the-test-set) | [`02_choosing_without_the_test_set.ipynb`](02_choosing_without_the_test_set.ipynb) |
+| [4 · Searching hyperparameters](#step-4--searching-hyperparameters) | Fri 15 Jan |
+| [5 · Splitting by time](#step-5--splitting-by-time) | Fri 15 Jan |
+
+Do them in order. Step 3 changed on 29 December, both what it asks and its solution; a notebook that answers the first version is still valid. The next steps come in the second term.
 
 ## How to work on a step
 
-1. Bring the latest version of this repository into your fork, so that you start from the solution of the step before ([how](https://github.com/avidaldo/ai/blob/main/pia/setup/git_github.md#keeping-your-fork-up-to-date)). If the step you are doing is already solved, its file holds the solution: write your own version in its place, since the feedback is on your work.
-2. Create a branch for the step, such as `step-2`, and work on it there. Your fork's `main` then stays a copy of this repository.
-3. If you want feedback, open a pull request from that branch with only that step's files ([how](https://github.com/avidaldo/ai/blob/main/pia/setup/git_github.md#contributing-with-a-pull-request)). Its description says which step it answers and what you are unsure of. Translations, notes and other files of your own stay in your fork. A pull request is voluntary, and it receives feedback.
-
-## Term 1
-
-| Week | Step | State |
-| --- | --- | --- |
-| 23 Nov – 6 Dec | 1 · A first model | Solved in [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb) |
-| 7–13 Dec | 2 · Other models | [Open](#step-2--other-models), solved in [`01_other_models.ipynb`](01_other_models.ipynb) |
-| 7–13 Dec | 3 · Choosing without the test set | [Open](#step-3--choosing-without-the-test-set), solved in [`02_choosing_without_the_test_set.ipynb`](02_choosing_without_the_test_set.ipynb) |
-| 28 Dec – 14 Jan | 4 · Searching hyperparameters | [Open](#step-4--searching-hyperparameters) |
-| 28 Dec – 14 Jan | 5 · Splitting by time | [Open](#step-5--splitting-by-time) |
-
-Steps 2 and 3 were published ahead of their week, and their solutions are in the repository. Step 3 has changed since it was published, its specification and its solution: the effect of choosing is now measured on the validation set, so that the test set is used only once, at the end; the closest settings are compared fold by fold; and step 2's best model is among the candidates. A notebook that answers the first version is still valid. Steps 4 and 5 open together, and their solutions come on Fri 15 Jan. After step 5 there are no new steps until February.
+1. [Update your fork](https://github.com/avidaldo/ai/blob/main/pia/setup/git_github.md#keeping-your-fork-up-to-date), and create a branch for the step, such as `step-4`.
+2. Build what the step asks, until you can tick everything in its *Done when* list. If the step is already solved, its file holds the solution: write your own version in its place.
+3. For feedback, [open a pull request](https://github.com/avidaldo/ai/blob/main/pia/setup/git_github.md#contributing-with-a-pull-request) with only that step's files. Say which step it answers and what you are unsure of. It is voluntary.
 
 ## Step 2 · Other models
 
@@ -36,7 +34,7 @@ The first model tried two models, each with its default settings. Other families
 A notebook, `01_other_models.ipynb`, that:
 
 - adds a baseline that knows the area: the median price per square metre of the training listings, times each home's area;
-- tries decision trees limited in depth, k-nearest neighbours (with the columns scaled, inside a pipeline), random forests and gradient boosting with XGBoost, each over a range of values of its main hyperparameters wide enough to show where the test error turns up or levels off;
+- tries [decision trees](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/tree-based/decision_trees.ipynb) limited in depth, [k-nearest neighbours](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/neighbours/knn.ipynb) (with the columns scaled, inside a pipeline), [random forests](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/tree-based/random_forests.ipynb) and [gradient boosting](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/tree-based/gradient_boosting.ipynb) with [XGBoost](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/tree-based/xgboost.ipynb), each over a range of values of its main hyperparameters wide enough to show where the test error turns up or levels off;
 - measures every model by its mean absolute error on the training set and on the test set;
 - ends with a table of the best setting of each family, next to the first model's two models and the baseline.
 
@@ -49,13 +47,9 @@ Add to `requirements.txt` the libraries you use that aren't in it yet, such as X
 - [ ] For each family, a table shows the training and test errors of each setting, and the text says, from the table's numbers, what changes as the hyperparameter grows.
 - [ ] The last table compares the best of each family with the first model's two models and the baseline.
 
-### Study first
-
-[Supervised learning](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebooks 5 to 7 and 9: [random forests](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/tree-based/random_forests.ipynb), [gradient boosting](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/tree-based/gradient_boosting.ipynb), [XGBoost](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/tree-based/xgboost.ipynb) and [k-nearest neighbours](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/neighbours/knn.ipynb).
-
 ### Pull request (voluntary, for feedback)
 
-From a branch of its own, such as `step-2`, with only `01_other_models.ipynb` and, if you changed it, `requirements.txt`. Its description says that it answers step 2, and what you are unsure of.
+Only `01_other_models.ipynb` and, if you changed it, `requirements.txt`.
 
 ## Step 3 · Choosing without the test set
 
@@ -72,7 +66,7 @@ Step 2 chose the best setting of each family, and the best model of all, by thei
 
 A notebook, `02_choosing_without_the_test_set.ipynb`, that:
 
-- chooses among about a dozen of your settings of step 2, the best of each family among them, first with a validation set taken from the training listings, then with five-fold cross-validation on the training listings;
+- chooses among about a dozen of your settings of step 2, the best of each family among them, first with a [validation set](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/validation_and_model_selection.ipynb#three-sets) taken from the training listings, then with five-fold [cross-validation](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/validation_and_model_selection.ipynb#cross-validation) on the training listings;
 - measures how far to trust the choice made on the validation set: how much higher the winner's error is on homes that played no part in choosing it, and how often another setting does better there. One way is to cut the validation set at random into two halves, choose on one and measure the winner on the other, and average the result over many cuts. This step first asked for this measurement on the test set, which is also valid;
 - reports each setting's mean cross-validated error and its spread from one fold to another, then compares the closest settings fold by fold, and says which differences hold in every fold;
 - fits the chosen setting on all the training listings and measures it on the test set, once.
@@ -84,13 +78,9 @@ A notebook, `02_choosing_without_the_test_set.ipynb`, that:
 - [ ] The cross-validation table gives each setting's mean error and spread, and the text says which differences between the closest settings hold fold by fold.
 - [ ] The notebook runs from top to bottom.
 
-### Study first
-
-[Supervised learning](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebook 11: [validation and model selection](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/validation_and_model_selection.ipynb), which includes cross-validation.
-
 ### Pull request (voluntary, for feedback)
 
-From a branch of its own, such as `step-3`, with only `02_choosing_without_the_test_set.ipynb`. Its description says that it answers step 3, and what you are unsure of.
+Only `02_choosing_without_the_test_set.ipynb`.
 
 ## Step 4 · Searching hyperparameters
 
@@ -107,9 +97,9 @@ You have already tuned hyperparameters by hand: in step 2 you tried several valu
 
 A notebook, `03_searching_hyperparameters.ipynb`, that:
 
-- searches k-nearest neighbours with `GridSearchCV`, over a pipeline that includes the scaler: the number of neighbours, combined with at least one more hyperparameter;
-- searches random forests or XGBoost with `RandomizedSearchCV`, over at least three hyperparameters at once. Each is drawn from a range that includes the best value found so far, or the library's default if you haven't tried that one yet;
-- works out what each search costs before running it: the time to fit one setting and measure it on one fold, times the number of combinations, times the number of folds. If that is too long for your computer, try fewer combinations, use three folds, or search on a sample of the training listings, and say what you did;
+- searches k-nearest neighbours with [`GridSearchCV`](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/hyperparameter_search.ipynb#grid-search), over a [pipeline](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/hyperparameter_search.ipynb#searching-a-pipeline) that includes the scaler: the number of neighbours, combined with at least one more hyperparameter;
+- searches random forests or XGBoost with [`RandomizedSearchCV`](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/hyperparameter_search.ipynb#randomised-search), over at least three hyperparameters at once. Each is drawn from a range that includes the best value found so far, or the library's default if you haven't tried that one yet;
+- works out what each search costs before running it: the time to fit one setting and measure it on one fold, times the number of combinations, times the number of folds. If that is [too long for your computer](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/hyperparameter_search.ipynb#when-cross-validation-is-too-expensive), try fewer combinations, use three folds, or search on a sample of the training listings, and say what you did;
 - reads the table of every combination (`cv_results_`), not only the best one: which hyperparameters change the error, which hardly do, and whether the best value of any of them is at the edge of its range. If it is, and the hyperparameter can go further, it searches again in that direction. For the random search, where they all change at once, a figure of the error against each one helps;
 - compares the best setting of the two searches with your choice of step 3 fold by fold, both measured on the five folds of step 3 with all the training listings, whatever the search used;
 - chooses one of the two from that comparison, and says why. Then it fits it on all the training listings and measures it on the test set, once.
@@ -123,13 +113,9 @@ A notebook, `03_searching_hyperparameters.ipynb`, that:
 - [ ] The test set is used once, at the end, for the chosen setting.
 - [ ] The notebook runs from top to bottom.
 
-### Study first
-
-[Supervised learning](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebook 14: [hyperparameter search](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/hyperparameter_search.ipynb), which includes searching a pipeline and what to do when cross-validation is too expensive.
-
 ### Pull request (voluntary, for feedback)
 
-From a branch of its own, such as `step-4`, with only `03_searching_hyperparameters.ipynb`. Its description says that it answers step 4, and what you are unsure of.
+Only `03_searching_hyperparameters.ipynb`.
 
 ## Step 5 · Splitting by time
 
@@ -147,11 +133,11 @@ A valuation model is fitted with the listings known on one day, and prices homes
 A notebook, `04_splitting_by_time.ipynb`, that:
 
 - shows how many listings each quarter has, and how the median price per square metre changes from one quarter to the next;
-- splits the listings by quarter: the first two to fit, the third to validate and the last one to test. The text says what each part stands for in the life of a model in use;
+- splits the listings by quarter: the first two to fit, the third to validate and the last one to test. The text says what each part stands for in the life of a model in use ([folds that match the problem](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/validation_and_model_selection.ipynb#folds-that-match-the-problem), and [the same question](https://github.com/avidaldo/king-county/blob/master/03-temporal_leakage.ipynb) on the house sales of King County, around Seattle);
 - chooses again, on the third quarter, among your candidates of step 3 and the best setting of step 4;
 - fits the chosen setting on the first three quarters and measures it on the last one, once;
 - compares the result with your last choice on the random split, that of step 4 or step 3: whether the same setting is chosen, and how far apart the errors of the setting chosen here are on the two test sets. If it isn't your choice on the random split, fit it and measure it there too;
-- looks for the reasons for the difference, if there is one. What could a model learn from the training listings of the random split that it wouldn't know on the day it prices a home? The model also learns from fewer listings in the split by time: find out how much that explains, by fitting on the same number of listings in both splits.
+- looks for the reasons for the difference, if there is one. What could a model learn from the training listings of the random split that it wouldn't know on the day it prices a home ([data leakage](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/data_leakage.ipynb))? The model also learns from fewer listings in the split by time: find out how much that explains, by fitting on the same number of listings in both splits.
 
 ### Done when
 
@@ -161,11 +147,6 @@ A notebook, `04_splitting_by_time.ipynb`, that:
 - [ ] The text says how much of the difference, if there is one, the number of listings explains, and tests at least one other possible reason with a measurement on these listings.
 - [ ] The notebook runs from top to bottom.
 
-### Study first
-
-- [Supervised learning](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebook 15: [data leakage](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/data_leakage.ipynb), and the last section of notebook 11, [folds that match the problem](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/validation_and_model_selection.ipynb#folds-that-match-the-problem).
-- [Splitting by time](https://github.com/avidaldo/king-county/blob/master/03-temporal_leakage.ipynb), in the King County worked example: the same question on the house sales of King County, around Seattle.
-
 ### Pull request (voluntary, for feedback)
 
-From a branch of its own, such as `step-5`, with only `04_splitting_by_time.ipynb`. Its description says that it answers step 5, and what you are unsure of.
+Only `04_splitting_by_time.ipynb`.
